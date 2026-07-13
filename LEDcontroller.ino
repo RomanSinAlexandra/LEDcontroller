@@ -1,9 +1,8 @@
 #include <FastLED.h>
 #include <BluetoothSerial.h>
 #include <Preferences.h>
-#include "effects.h" // Подключаем наш новый файл с эффектами
+#include "effects.h" 
 
-// Конфигурация пинов
 #define LED_PIN     13     
 #define LED_TYPE    WS2812B
 #define COLOR_ORDER GRB
@@ -15,7 +14,6 @@ Preferences prefs;
 String inputString = "";
 bool stringComplete = false;
 
-// Глобальные переменные состояния (теперь некоторые из них extern)
 bool isOn = true;
 int currentEffect = 0;
 int soundLevel = 0;
@@ -65,9 +63,8 @@ void loop() {
     stringComplete = false;
   }
 
-  // Вызов функции из файла effects.cpp
   if (isOn && currentEffect > 0) {
-    // Звуковые эффекты занимают ID с 25 по 29
+
     if (currentEffect >= 26 && currentEffect <= 32) {
        runSoundEffect(currentEffect, soundLevel); 
     } else {
